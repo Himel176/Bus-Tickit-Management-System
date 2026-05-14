@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seat Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header><h1>Seat & Passenger Details</h1></header>
+    <div class="container booking-flex">
+        <div class="seat-section card">
+            <h3>Select Seats</h3>
+            <div class="seat-grid" id="seats"></div>
+        </div>
+        <div class="info-section card">
+            <h3>Passenger Info</h3>
+            <input type="text" id="p_name" placeholder="Full Name">
+            <input type="text" id="p_contact" placeholder="Phone Number">
+            <input type="text" id="p_nid" placeholder="NID Number">
+            <select id="p_gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            <button onclick="confirmAndGoToTicket()" class="btn-main">Confirm Booking</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>window.onload = generateSeatGrid;</script>
+</body>
+</html>

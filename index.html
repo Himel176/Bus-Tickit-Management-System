@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UITS Smart Ticketing - Bangladesh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="overlay">
+            <h1><i class="fa-solid fa-bus"></i> Smart Real-Time Bus System</h1>
+            <p>Premium Travel Solution Across 64 Districts</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero-container">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200" alt="Banner" class="hero-img">
+            <div class="search-panel">
+                <select id="from_place">
+                    <option value="">Departure District</option>
+                    </select>
+                <i class="fa-solid fa-arrow-right-long"></i>
+                <select id="to_place">
+                    <option value="">Destination District</option>
+                </select>
+                <button class="search-btn" onclick="searchBus()"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+            </div>
+        </div>
+
+        <section id="bus-list" style="display:none;">
+            <h2 class="section-title">Available Premium Fleets</h2>
+            <div id="bus-cards-container"></div>
+        </section>
+
+        <section id="booking-section" style="display:none;">
+            <div class="booking-container card-effect">
+                <h2><i class="fa-solid fa-couch"></i> Select Your Seat</h2>
+                <div class="seat-grid" id="seats"></div>
+                
+                <div class="passenger-form">
+                    <h3>Passenger Information</h3>
+                    <div class="input-row">
+                        <input type="text" id="p_name" placeholder="Full Name">
+                        <select id="p_gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-row">
+                        <input type="text" id="p_contact" placeholder="Contact Number">
+                        <input type="text" id="p_nid" placeholder="NID Number">
+                    </div>
+                    <button class="confirm-btn" onclick="generateTicket()">Confirm & Generate Ticket</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="ticket-print-area" style="display:none;">
+            <div class="ticket-wrapper">
+                <div class="ticket-box" id="passenger-copy"></div>
+                <div class="ticket-box counter-version" id="counter-copy"></div>
+            </div>
+            <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Official Copies</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
